@@ -1,0 +1,741 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1320</width>
+    <height>860</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1024</width>
+    <height>700</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>SmartRoute SE – Transport Network and Route Management System</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+QMainWindow, QWidget#centralwidget {
+    background-color: #EAF2FB;
+    color: #102D4F;
+    font-family: Arial, Helvetica, sans-serif;
+}
+QFrame#headerPanel, QFrame#footerPanel {
+    background: qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #062747,stop:0.65 #073B67,stop:1 #0A5E9E);
+    border: 1px solid #0A4774;
+    border-radius: 12px;
+}
+QLabel#titleLabel {
+    color: #FFFFFF;
+    background: transparent;
+    font-size: 28px;
+    font-weight: 800;
+}
+QLabel#subtitleLabel {
+    color: #DCEEFF;
+    background: transparent;
+    font-size: 13px;
+    font-style: italic;
+}
+QLabel#logoLabel {
+    color: #5CE1E6;
+    background: transparent;
+    font-size: 38px;
+    font-weight: bold;
+}
+QLabel#cityLabel, QLabel#footerLeftLabel, QLabel#footerRightLabel {
+    color: #DCEEFF;
+    background: transparent;
+    font-size: 12px;
+    font-weight: 600;
+}
+QFrame.cardFrame {
+    background-color: #FFFFFF;
+    border: 1px solid #B8CFE6;
+    border-radius: 13px;
+}
+QFrame#searchPanel {
+    background-color: #F8FBFF;
+    border: 1px solid #C8D9EC;
+    border-radius: 12px;
+}
+QLabel.pageTitle {
+    color: #082E53;
+    font-size: 22px;
+    font-weight: 800;
+    background: transparent;
+}
+QLabel.pageSubtitle {
+    color: #4A6580;
+    font-size: 13px;
+    background: transparent;
+}
+QLabel.panelHeader {
+    color: #FFFFFF;
+    background-color: #082E53;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    padding: 9px 14px;
+    font-size: 14px;
+    font-weight: 700;
+}
+QLabel.statValue {
+    color: #0B4F8A;
+    font-size: 30px;
+    font-weight: 800;
+    background: transparent;
+}
+QLabel.statLabel {
+    color: #4A6580;
+    font-size: 13px;
+    font-weight: 700;
+    background: transparent;
+}
+QLineEdit, QComboBox, QDoubleSpinBox {
+    background-color: #FFFFFF;
+    color: #142D49;
+    border: 1px solid #BFD3E6;
+    border-radius: 8px;
+    padding: 7px 11px;
+    min-height: 22px;
+    font-size: 13px;
+}
+QLineEdit:focus, QComboBox:focus, QDoubleSpinBox:focus {
+    border: 2px solid #1677C2;
+}
+QComboBox QAbstractItemView {
+    background-color: #FFFFFF;
+    color: #142D49;
+    selection-background-color: #DCEEFF;
+    selection-color: #062747;
+}
+QPushButton {
+    background-color: #1565A6;
+    color: #FFFFFF;
+    border: 1px solid #0F4E82;
+    border-radius: 8px;
+    padding: 9px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    min-height: 20px;
+}
+QPushButton:hover {
+    background-color: #0F4E82;
+}
+QPushButton:pressed {
+    background-color: #0A385E;
+}
+QPushButton.secondaryBtn {
+    background-color: #F0F6FC;
+    color: #0B4270;
+    border: 1px solid #AFC8E2;
+}
+QPushButton.secondaryBtn:hover {
+    background-color: #DCEBFA;
+}
+QPushButton.dangerBtn {
+    background-color: #C62828;
+    color: #FFFFFF;
+    border: 1px solid #9E1C1C;
+}
+QPushButton.dangerBtn:hover {
+    background-color: #9E1C1C;
+}
+QTableWidget {
+    background-color: #FFFFFF;
+    color: #142D49;
+    gridline-color: #DCE7F2;
+    border: 1px solid #BFD3E6;
+    border-radius: 8px;
+    font-size: 13px;
+    selection-background-color: #DCEEFF;
+    selection-color: #062747;
+}
+QHeaderView::section {
+    background-color: #082E53;
+    color: #FFFFFF;
+    padding: 7px 10px;
+    border: none;
+    border-right: 1px solid #164A7A;
+    font-size: 13px;
+    font-weight: 700;
+}
+QGraphicsView#graphView {
+    background-color: #FFFFFF;
+    border: 1px solid #D2E1EF;
+    border-radius: 7px;
+}
+QTextBrowser#resultBrowser {
+    background-color: #FFFFFF;
+    color: #142D49;
+    border: 0;
+    padding: 5px;
+    font-size: 13px;
+}
+QScrollBar:vertical {
+    background: #EDF3F8;
+    width: 8px;
+    border-radius: 4px;
+}
+QScrollBar::handle:vertical {
+    background: #A9BED2;
+    min-height: 25px;
+    border-radius: 4px;
+}
+   </string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="mainVerticalLayout">
+    <property name="spacing"><number>10</number></property>
+    <property name="leftMargin"><number>16</number></property>
+    <property name="topMargin"><number>12</number></property>
+    <property name="rightMargin"><number>16</number></property>
+    <property name="bottomMargin"><number>10</number></property>
+
+    <!-- HEADER -->
+    <item>
+     <widget class="QFrame" name="headerPanel">
+      <property name="minimumSize"><size><width>0</width><height>78</height></size></property>
+      <property name="maximumSize"><size><width>16777215</width><height>90</height></size></property>
+      <layout class="QHBoxLayout" name="headerLayout">
+       <property name="leftMargin"><number>20</number></property>
+       <property name="rightMargin"><number>20</number></property>
+       <item>
+        <widget class="QLabel" name="logoLabel">
+         <property name="text"><string>&#8982;</string></property>
+         <property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QVBoxLayout" name="brandTextLayout">
+         <property name="spacing"><number>1</number></property>
+         <item>
+          <widget class="QLabel" name="titleLabel">
+           <property name="text"><string>SmartRoute SE</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="subtitleLabel">
+           <property name="text"><string>Transport Network &amp; Route Management System</string></property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <spacer name="headerSpacer">
+         <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QLabel" name="cityLabel">
+         <property name="text"><string>ISLAMABAD  |  RAWALPINDI</string></property>
+         <property name="alignment"><set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set></property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+
+    <!-- 9-PAGE STACKED WIDGET -->
+    <item>
+     <widget class="QStackedWidget" name="stackedWidget">
+      <property name="currentIndex"><number>1</number></property>
+
+      <!-- PAGE 1 (Index 0): Registration -->
+      <widget class="QWidget" name="pageRegister">
+       <layout class="QHBoxLayout" name="regOuterLayout">
+        <item>
+         <spacer name="regSpacerL"><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property></spacer>
+        </item>
+        <item>
+         <widget class="QFrame" name="regCard">
+          <property name="class" stdset="0"><string>cardFrame</string></property>
+          <property name="minimumSize"><size><width>460</width><height>0</height></size></property>
+          <property name="maximumSize"><size><width>520</width><height>560</height></size></property>
+          <layout class="QVBoxLayout" name="regCardLayout">
+           <property name="spacing"><number>12</number></property>
+           <property name="leftMargin"><number>32</number></property>
+           <property name="topMargin"><number>28</number></property>
+           <property name="rightMargin"><number>32</number></property>
+           <property name="bottomMargin"><number>28</number></property>
+           <item>
+            <widget class="QLabel" name="regTitleLabel">
+             <property name="class" stdset="0"><string>pageTitle</string></property>
+             <property name="text"><string>Create User Account</string></property>
+             <property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="regSubtitleLabel">
+             <property name="class" stdset="0"><string>pageSubtitle</string></property>
+             <property name="text"><string>Register as a standard User to search routes and view history.</string></property>
+             <property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property>
+            </widget>
+           </item>
+           <item><widget class="QLabel" name="regNameLbl"><property name="text"><string>Full Name</string></property></widget></item>
+           <item><widget class="QLineEdit" name="regNameEdit"><property name="placeholderText"><string>Enter your full name</string></property></widget></item>
+           <item><widget class="QLabel" name="regEmailLbl"><property name="text"><string>Email Address</string></property></widget></item>
+           <item><widget class="QLineEdit" name="regEmailEdit"><property name="placeholderText"><string>name@example.com</string></property></widget></item>
+           <item><widget class="QLabel" name="regPassLbl"><property name="text"><string>Password (min. 6 characters)</string></property></widget></item>
+           <item><widget class="QLineEdit" name="regPasswordEdit"><property name="echoMode"><enum>QLineEdit::EchoMode::Password</enum></property><property name="placeholderText"><string>Create a password</string></property></widget></item>
+           <item><widget class="QLabel" name="regConfirmLbl"><property name="text"><string>Confirm Password</string></property></widget></item>
+           <item><widget class="QLineEdit" name="regConfirmPasswordEdit"><property name="echoMode"><enum>QLineEdit::EchoMode::Password</enum></property><property name="placeholderText"><string>Re-enter your password</string></property></widget></item>
+           <item><widget class="QPushButton" name="regCreateButton"><property name="text"><string>Create Account</string></property></widget></item>
+           <item><widget class="QPushButton" name="regBackToLoginButton"><property name="class" stdset="0"><string>secondaryBtn</string></property><property name="text"><string>Back to Login</string></property></widget></item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <spacer name="regSpacerR"><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property></spacer>
+        </item>
+       </layout>
+      </widget>
+
+      <!-- PAGE 2 (Index 1): Login -->
+      <widget class="QWidget" name="pageLogin">
+       <layout class="QHBoxLayout" name="loginOuterLayout">
+        <item>
+         <spacer name="loginSpacerL"><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property></spacer>
+        </item>
+        <item>
+         <widget class="QFrame" name="loginCard">
+          <property name="class" stdset="0"><string>cardFrame</string></property>
+          <property name="minimumSize"><size><width>440</width><height>0</height></size></property>
+          <property name="maximumSize"><size><width>500</width><height>460</height></size></property>
+          <layout class="QVBoxLayout" name="loginCardLayout">
+           <property name="spacing"><number>14</number></property>
+           <property name="leftMargin"><number>34</number></property>
+           <property name="topMargin"><number>30</number></property>
+           <property name="rightMargin"><number>34</number></property>
+           <property name="bottomMargin"><number>30</number></property>
+           <item>
+            <widget class="QLabel" name="loginTitleLabel">
+             <property name="class" stdset="0"><string>pageTitle</string></property>
+             <property name="text"><string>Sign In to SmartRoute SE</string></property>
+             <property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="loginSubtitleLabel">
+             <property name="class" stdset="0"><string>pageSubtitle</string></property>
+             <property name="text"><string>Enter your credentials to access the transport network.</string></property>
+             <property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property>
+            </widget>
+           </item>
+           <item><widget class="QLabel" name="loginEmailLbl"><property name="text"><string>Email Address</string></property></widget></item>
+           <item><widget class="QLineEdit" name="loginEmailEdit"><property name="placeholderText"><string>name@example.com</string></property></widget></item>
+           <item><widget class="QLabel" name="loginPassLbl"><property name="text"><string>Password</string></property></widget></item>
+           <item><widget class="QLineEdit" name="loginPasswordEdit"><property name="echoMode"><enum>QLineEdit::EchoMode::Password</enum></property><property name="placeholderText"><string>Enter your password</string></property></widget></item>
+           <item><widget class="QPushButton" name="loginButton"><property name="text"><string>Login</string></property></widget></item>
+           <item><widget class="QPushButton" name="loginCreateAccountButton"><property name="class" stdset="0"><string>secondaryBtn</string></property><property name="text"><string>Create Account</string></property></widget></item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <spacer name="loginSpacerR"><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property></spacer>
+        </item>
+       </layout>
+      </widget>
+
+      <!-- PAGE 3 (Index 2): User Dashboard -->
+      <widget class="QWidget" name="pageUserDashboard">
+       <layout class="QVBoxLayout" name="userDashLayout">
+        <property name="spacing"><number>18</number></property>
+        <property name="leftMargin"><number>40</number></property>
+        <property name="topMargin"><number>30</number></property>
+        <property name="rightMargin"><number>40</number></property>
+        <property name="bottomMargin"><number>30</number></property>
+        <item>
+         <widget class="QFrame" name="userWelcomeCard">
+          <property name="class" stdset="0"><string>cardFrame</string></property>
+          <layout class="QVBoxLayout" name="userWelcomeLayout">
+           <property name="leftMargin"><number>28</number></property>
+           <property name="topMargin"><number>24</number></property>
+           <property name="rightMargin"><number>28</number></property>
+           <property name="bottomMargin"><number>24</number></property>
+           <item>
+            <widget class="QLabel" name="userWelcomeLabel">
+             <property name="class" stdset="0"><string>pageTitle</string></property>
+             <property name="text"><string>Welcome, User</string></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="userDashSubtitle">
+             <property name="class" stdset="0"><string>pageSubtitle</string></property>
+             <property name="text"><string>Plan your journey across Islamabad and Rawalpindi or review your saved route searches.</string></property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="userCardsLayout">
+          <property name="spacing"><number>18</number></property>
+          <item>
+           <widget class="QFrame" name="userSearchCard">
+            <property name="class" stdset="0"><string>cardFrame</string></property>
+            <layout class="QVBoxLayout" name="userSearchCardLayout">
+             <property name="leftMargin"><number>24</number></property>
+             <property name="topMargin"><number>24</number></property>
+             <property name="rightMargin"><number>24</number></property>
+             <property name="bottomMargin"><number>24</number></property>
+             <item><widget class="QLabel" name="lblCardSearch"><property name="class" stdset="0"><string>pageTitle</string></property><property name="text"><string>Search Routes</string></property></widget></item>
+             <item><widget class="QLabel" name="lblCardSearchDesc"><property name="class" stdset="0"><string>pageSubtitle</string></property><property name="text"><string>View the interactive transport map, shortest path, and alternative routes while avoiding closed roads.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+             <item><widget class="QPushButton" name="userSearchRoutesButton"><property name="text"><string>Open Map &amp; Route Search</string></property></widget></item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="userHistoryCard">
+            <property name="class" stdset="0"><string>cardFrame</string></property>
+            <layout class="QVBoxLayout" name="userHistoryCardLayout">
+             <property name="leftMargin"><number>24</number></property>
+             <property name="topMargin"><number>24</number></property>
+             <property name="rightMargin"><number>24</number></property>
+             <property name="bottomMargin"><number>24</number></property>
+             <item><widget class="QLabel" name="lblCardHistory"><property name="class" stdset="0"><string>pageTitle</string></property><property name="text"><string>My Route History</string></property></widget></item>
+             <item><widget class="QLabel" name="lblCardHistoryDesc"><property name="class" stdset="0"><string>pageSubtitle</string></property><property name="text"><string>Inspect your previous route searches, distances, travel times, and timestamps.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+             <item><widget class="QPushButton" name="userHistoryButton"><property name="text"><string>View My Route History</string></property></widget></item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <spacer name="userDashSpacer"><property name="orientation"><enum>Qt::Orientation::Vertical</enum></property></spacer>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="userLogoutRow">
+          <item><spacer name="userLogoutSpacer"><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property></spacer></item>
+          <item><widget class="QPushButton" name="userLogoutButton"><property name="class" stdset="0"><string>dangerBtn</string></property><property name="text"><string>Logout</string></property></widget></item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+
+      <!-- PAGE 4 (Index 3): Map & Route Display -->
+      <widget class="QWidget" name="pageMap">
+       <layout class="QVBoxLayout" name="mapPageLayout">
+        <property name="spacing"><number>10</number></property>
+        <item>
+         <widget class="QFrame" name="searchPanel">
+          <property name="minimumSize"><size><width>0</width><height>66</height></size></property>
+          <layout class="QHBoxLayout" name="searchPanelLayout">
+           <property name="spacing"><number>10</number></property>
+           <property name="leftMargin"><number>14</number></property>
+           <property name="rightMargin"><number>14</number></property>
+           <item><widget class="QLabel" name="fromLabel"><property name="text"><string>From:</string></property></widget></item>
+           <item><widget class="QComboBox" name="sourceComboBox"><property name="minimumSize"><size><width>180</width><height>36</height></size></property></widget></item>
+           <item><widget class="QLabel" name="toLabel"><property name="text"><string>To:</string></property></widget></item>
+           <item><widget class="QComboBox" name="destinationComboBox"><property name="minimumSize"><size><width>180</width><height>36</height></size></property></widget></item>
+           <item><widget class="QPushButton" name="findRouteButton"><property name="text"><string>Find Route</string></property></widget></item>
+           <item><spacer name="mapToolbarSpacer"><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property></spacer></item>
+           <item><widget class="QPushButton" name="mapBackButton"><property name="class" stdset="0"><string>secondaryBtn</string></property><property name="text"><string>Back to Dashboard</string></property></widget></item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="contentLayout">
+          <property name="spacing"><number>12</number></property>
+          <item>
+           <widget class="QFrame" name="mapPanel">
+            <property name="class" stdset="0"><string>cardFrame</string></property>
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Expanding" vsizetype="Expanding"><horstretch>5</horstretch><verstretch>1</verstretch></sizepolicy>
+            </property>
+            <layout class="QVBoxLayout" name="mapPanelLayout">
+             <property name="spacing"><number>4</number></property>
+             <property name="leftMargin"><number>6</number></property>
+             <property name="topMargin"><number>6</number></property>
+             <property name="rightMargin"><number>6</number></property>
+             <property name="bottomMargin"><number>6</number></property>
+             <item><widget class="QLabel" name="mapTitleLabel"><property name="class" stdset="0"><string>panelHeader</string></property><property name="text"><string>Transport Network Map  (Red = Shortest, Orange = Alternative, Red Dashed + X = Closed Road)</string></property></widget></item>
+             <item><widget class="QGraphicsView" name="graphView"><property name="minimumSize"><size><width>480</width><height>360</height></size></property></widget></item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="resultsPanel">
+            <property name="class" stdset="0"><string>cardFrame</string></property>
+            <property name="minimumSize"><size><width>310</width><height>0</height></size></property>
+            <property name="maximumSize"><size><width>390</width><height>16777215</height></size></property>
+            <layout class="QVBoxLayout" name="resultsPanelLayout">
+             <property name="spacing"><number>4</number></property>
+             <property name="leftMargin"><number>6</number></property>
+             <property name="topMargin"><number>6</number></property>
+             <property name="rightMargin"><number>6</number></property>
+             <property name="bottomMargin"><number>6</number></property>
+             <item><widget class="QLabel" name="resultsTitleLabel"><property name="class" stdset="0"><string>panelHeader</string></property><property name="text"><string>Route Results</string></property></widget></item>
+             <item><widget class="QTextBrowser" name="resultBrowser"><property name="html"><string>&lt;p style="color:#62758a; font-family:Arial;"&gt;Select your starting point and destination, then click &lt;b&gt;Find Route&lt;/b&gt;.&lt;/p&gt;</string></property></widget></item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+
+      <!-- PAGE 5 (Index 4): Admin Dashboard -->
+      <widget class="QWidget" name="pageAdminDashboard">
+       <layout class="QVBoxLayout" name="adminDashLayout">
+        <property name="spacing"><number>16</number></property>
+        <property name="leftMargin"><number>24</number></property>
+        <property name="topMargin"><number>20</number></property>
+        <property name="rightMargin"><number>24</number></property>
+        <property name="bottomMargin"><number>20</number></property>
+        <item>
+         <widget class="QLabel" name="adminDashTitle">
+          <property name="class" stdset="0"><string>pageTitle</string></property>
+          <property name="text"><string>Administrator Dashboard</string></property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="statsLayout">
+          <property name="spacing"><number>12</number></property>
+          <item>
+           <widget class="QFrame" name="statUsersCard">
+            <property name="class" stdset="0"><string>cardFrame</string></property>
+            <layout class="QVBoxLayout" name="statUsersL">
+             <item><widget class="QLabel" name="statUsersValue"><property name="class" stdset="0"><string>statValue</string></property><property name="text"><string>0</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget></item>
+             <item><widget class="QLabel" name="statUsersLbl"><property name="class" stdset="0"><string>statLabel</string></property><property name="text"><string>Registered Users</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget></item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="statLocationsCard">
+            <property name="class" stdset="0"><string>cardFrame</string></property>
+            <layout class="QVBoxLayout" name="statLocationsL">
+             <item><widget class="QLabel" name="statLocationsValue"><property name="class" stdset="0"><string>statValue</string></property><property name="text"><string>0</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget></item>
+             <item><widget class="QLabel" name="statLocationsLbl"><property name="class" stdset="0"><string>statLabel</string></property><property name="text"><string>Total Locations</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget></item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="statRoadsCard">
+            <property name="class" stdset="0"><string>cardFrame</string></property>
+            <layout class="QVBoxLayout" name="statRoadsL">
+             <item><widget class="QLabel" name="statRoadsValue"><property name="class" stdset="0"><string>statValue</string></property><property name="text"><string>0</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget></item>
+             <item><widget class="QLabel" name="statRoadsLbl"><property name="class" stdset="0"><string>statLabel</string></property><property name="text"><string>Total Roads</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget></item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="statOpenRoadsCard">
+            <property name="class" stdset="0"><string>cardFrame</string></property>
+            <layout class="QVBoxLayout" name="statOpenRoadsL">
+             <item><widget class="QLabel" name="statOpenRoadsValue"><property name="class" stdset="0"><string>statValue</string></property><property name="text"><string>0</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget></item>
+             <item><widget class="QLabel" name="statOpenRoadsLbl"><property name="class" stdset="0"><string>statLabel</string></property><property name="text"><string>Open Roads</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget></item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="statClosedRoadsCard">
+            <property name="class" stdset="0"><string>cardFrame</string></property>
+            <layout class="QVBoxLayout" name="statClosedRoadsL">
+             <item><widget class="QLabel" name="statClosedRoadsValue"><property name="class" stdset="0"><string>statValue</string></property><property name="text"><string>0</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget></item>
+             <item><widget class="QLabel" name="statClosedRoadsLbl"><property name="class" stdset="0"><string>statLabel</string></property><property name="text"><string>Closed Roads</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget></item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QGridLayout" name="adminActionsGrid">
+          <property name="spacing"><number>14</number></property>
+          <item row="0" column="0"><widget class="QPushButton" name="adminManageLocationsButton"><property name="minimumSize"><size><width>0</width><height>56</height></size></property><property name="text"><string>Manage Locations</string></property></widget></item>
+          <item row="0" column="1"><widget class="QPushButton" name="adminManageRoadsButton"><property name="minimumSize"><size><width>0</width><height>56</height></size></property><property name="text"><string>Manage Roads</string></property></widget></item>
+          <item row="1" column="0"><widget class="QPushButton" name="adminRegisteredUsersButton"><property name="minimumSize"><size><width>0</width><height>56</height></size></property><property name="text"><string>Registered Users</string></property></widget></item>
+          <item row="1" column="1"><widget class="QPushButton" name="adminRouteHistoryButton"><property name="minimumSize"><size><width>0</width><height>56</height></size></property><property name="text"><string>Route History</string></property></widget></item>
+         </layout>
+        </item>
+        <item><spacer name="adminDashSpacer"><property name="orientation"><enum>Qt::Orientation::Vertical</enum></property></spacer></item>
+        <item>
+         <layout class="QHBoxLayout" name="adminLogoutRow">
+          <item><spacer name="adminLogoutSpacer"><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property></spacer></item>
+          <item><widget class="QPushButton" name="adminLogoutButton"><property name="class" stdset="0"><string>dangerBtn</string></property><property name="text"><string>Logout</string></property></widget></item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+
+      <!-- PAGE 6 (Index 5): Manage Locations -->
+      <widget class="QWidget" name="pageManageLocations">
+       <layout class="QVBoxLayout" name="locPageLayout">
+        <property name="spacing"><number>12</number></property>
+        <item>
+         <layout class="QHBoxLayout" name="locTopBar">
+          <item><widget class="QLabel" name="locTitleLbl"><property name="class" stdset="0"><string>pageTitle</string></property><property name="text"><string>Manage Locations</string></property></widget></item>
+          <item><spacer name="locTopSpacer"><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property></spacer></item>
+          <item><widget class="QPushButton" name="locBackButton"><property name="class" stdset="0"><string>secondaryBtn</string></property><property name="text"><string>Back to Admin Dashboard</string></property></widget></item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QFrame" name="locFormCard">
+          <property name="class" stdset="0"><string>cardFrame</string></property>
+          <layout class="QGridLayout" name="locFormLayout">
+           <property name="leftMargin"><number>16</number></property>
+           <property name="topMargin"><number>12</number></property>
+           <property name="rightMargin"><number>16</number></property>
+           <property name="bottomMargin"><number>12</number></property>
+           <item row="0" column="0"><widget class="QLabel" name="lblLocName"><property name="text"><string>Location Name:</string></property></widget></item>
+           <item row="0" column="1"><widget class="QLineEdit" name="locNameEdit"/></item>
+           <item row="0" column="2"><widget class="QLabel" name="lblLocArea"><property name="text"><string>Area:</string></property></widget></item>
+           <item row="0" column="3"><widget class="QLineEdit" name="locAreaEdit"/></item>
+           <item row="1" column="0"><widget class="QLabel" name="lblLocX"><property name="text"><string>Map X:</string></property></widget></item>
+           <item row="1" column="1"><widget class="QDoubleSpinBox" name="locXSpin"><property name="minimum"><double>-10000.0</double></property><property name="maximum"><double>10000.0</double></property><property name="decimals"><number>2</number></property></widget></item>
+           <item row="1" column="2"><widget class="QLabel" name="lblLocY"><property name="text"><string>Map Y:</string></property></widget></item>
+           <item row="1" column="3"><widget class="QDoubleSpinBox" name="locYSpin"><property name="minimum"><double>-10000.0</double></property><property name="maximum"><double>10000.0</double></property><property name="decimals"><number>2</number></property></widget></item>
+           <item row="2" column="0" colspan="4">
+            <layout class="QHBoxLayout" name="locBtnRow">
+             <item><widget class="QPushButton" name="locAddButton"><property name="text"><string>Add Location</string></property></widget></item>
+             <item><widget class="QPushButton" name="locUpdateButton"><property name="text"><string>Update Location</string></property></widget></item>
+             <item><widget class="QPushButton" name="locDeleteButton"><property name="class" stdset="0"><string>dangerBtn</string></property><property name="text"><string>Delete Location</string></property></widget></item>
+             <item><spacer name="locBtnSpacer"><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property></spacer></item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="locationsTable">
+          <property name="editTriggers"><set>QAbstractItemView::EditTrigger::NoEditTriggers</set></property>
+          <property name="selectionBehavior"><enum>QAbstractItemView::SelectionBehavior::SelectRows</enum></property>
+          <property name="selectionMode"><enum>QAbstractItemView::SelectionMode::SingleSelection</enum></property>
+          <property name="alternatingRowColors"><bool>true</bool></property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+
+      <!-- PAGE 7 (Index 6): Manage Roads -->
+      <widget class="QWidget" name="pageManageRoads">
+       <layout class="QVBoxLayout" name="roadPageLayout">
+        <property name="spacing"><number>12</number></property>
+        <item>
+         <layout class="QHBoxLayout" name="roadTopBar">
+          <item><widget class="QLabel" name="roadTitleLbl"><property name="class" stdset="0"><string>pageTitle</string></property><property name="text"><string>Manage Roads</string></property></widget></item>
+          <item><spacer name="roadTopSpacer"><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property></spacer></item>
+          <item><widget class="QPushButton" name="roadBackButton"><property name="class" stdset="0"><string>secondaryBtn</string></property><property name="text"><string>Back to Admin Dashboard</string></property></widget></item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QFrame" name="roadFormCard">
+          <property name="class" stdset="0"><string>cardFrame</string></property>
+          <layout class="QGridLayout" name="roadFormLayout">
+           <property name="leftMargin"><number>16</number></property>
+           <property name="topMargin"><number>12</number></property>
+           <property name="rightMargin"><number>16</number></property>
+           <property name="bottomMargin"><number>12</number></property>
+           <item row="0" column="0"><widget class="QLabel" name="lblRoadStart"><property name="text"><string>Start Location:</string></property></widget></item>
+           <item row="0" column="1"><widget class="QComboBox" name="roadStartCombo"/></item>
+           <item row="0" column="2"><widget class="QLabel" name="lblRoadEnd"><property name="text"><string>End Location:</string></property></widget></item>
+           <item row="0" column="3"><widget class="QComboBox" name="roadEndCombo"/></item>
+           <item row="1" column="0"><widget class="QLabel" name="lblRoadDist"><property name="text"><string>Distance (km):</string></property></widget></item>
+           <item row="1" column="1"><widget class="QDoubleSpinBox" name="roadDistanceSpin"><property name="minimum"><double>0.1</double></property><property name="maximum"><double>1000.0</double></property><property name="decimals"><number>2</number></property></widget></item>
+           <item row="1" column="2"><widget class="QLabel" name="lblRoadTime"><property name="text"><string>Est. Time (min):</string></property></widget></item>
+           <item row="1" column="3"><widget class="QDoubleSpinBox" name="roadTimeSpin"><property name="minimum"><double>0.1</double></property><property name="maximum"><double>1000.0</double></property><property name="decimals"><number>2</number></property></widget></item>
+           <item row="2" column="0"><widget class="QLabel" name="lblRoadStatus"><property name="text"><string>Status:</string></property></widget></item>
+           <item row="2" column="1">
+            <widget class="QComboBox" name="roadStatusCombo">
+             <item><property name="text"><string>Open</string></property></item>
+             <item><property name="text"><string>Closed</string></property></item>
+            </widget>
+           </item>
+           <item row="2" column="2" colspan="2">
+            <layout class="QHBoxLayout" name="roadBtnRow">
+             <item><widget class="QPushButton" name="roadAddButton"><property name="text"><string>Add Road</string></property></widget></item>
+             <item><widget class="QPushButton" name="roadUpdateButton"><property name="text"><string>Update Road</string></property></widget></item>
+             <item><widget class="QPushButton" name="roadDeleteButton"><property name="class" stdset="0"><string>dangerBtn</string></property><property name="text"><string>Delete Road</string></property></widget></item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="roadsTable">
+          <property name="editTriggers"><set>QAbstractItemView::EditTrigger::NoEditTriggers</set></property>
+          <property name="selectionBehavior"><enum>QAbstractItemView::SelectionBehavior::SelectRows</enum></property>
+          <property name="selectionMode"><enum>QAbstractItemView::SelectionMode::SingleSelection</enum></property>
+          <property name="alternatingRowColors"><bool>true</bool></property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+
+      <!-- PAGE 8 (Index 7): Registered Users -->
+      <widget class="QWidget" name="pageUsers">
+       <layout class="QVBoxLayout" name="usersPageLayout">
+        <property name="spacing"><number>12</number></property>
+        <item>
+         <layout class="QHBoxLayout" name="usersTopBar">
+          <item><widget class="QLabel" name="usersTitleLbl"><property name="class" stdset="0"><string>pageTitle</string></property><property name="text"><string>Registered Users (Read-Only)</string></property></widget></item>
+          <item><spacer name="usersTopSpacer"><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property></spacer></item>
+          <item><widget class="QPushButton" name="usersBackButton"><property name="class" stdset="0"><string>secondaryBtn</string></property><property name="text"><string>Back to Admin Dashboard</string></property></widget></item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="usersTable">
+          <property name="editTriggers"><set>QAbstractItemView::EditTrigger::NoEditTriggers</set></property>
+          <property name="selectionBehavior"><enum>QAbstractItemView::SelectionBehavior::SelectRows</enum></property>
+          <property name="alternatingRowColors"><bool>true</bool></property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+
+      <!-- PAGE 9 (Index 8): Route History -->
+      <widget class="QWidget" name="pageHistory">
+       <layout class="QVBoxLayout" name="histPageLayout">
+        <property name="spacing"><number>12</number></property>
+        <item>
+         <layout class="QHBoxLayout" name="histTopBar">
+          <item><widget class="QLabel" name="historyTitleLbl"><property name="class" stdset="0"><string>pageTitle</string></property><property name="text"><string>Route History</string></property></widget></item>
+          <item><spacer name="histTopSpacer"><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property></spacer></item>
+          <item><widget class="QPushButton" name="historyBackButton"><property name="class" stdset="0"><string>secondaryBtn</string></property><property name="text"><string>Back to Dashboard</string></property></widget></item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="historyTable">
+          <property name="editTriggers"><set>QAbstractItemView::EditTrigger::NoEditTriggers</set></property>
+          <property name="selectionBehavior"><enum>QAbstractItemView::SelectionBehavior::SelectRows</enum></property>
+          <property name="alternatingRowColors"><bool>true</bool></property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+
+     </widget>
+    </item>
+
+    <!-- FOOTER -->
+    <item>
+     <widget class="QFrame" name="footerPanel">
+      <property name="minimumSize"><size><width>0</width><height>34</height></size></property>
+      <property name="maximumSize"><size><width>16777215</width><height>40</height></size></property>
+      <layout class="QHBoxLayout" name="footerLayout">
+       <property name="leftMargin"><number>14</number></property>
+       <property name="rightMargin"><number>14</number></property>
+       <property name="topMargin"><number>2</number></property>
+       <property name="bottomMargin"><number>2</number></property>
+       <item><widget class="QLabel" name="footerLeftLabel"><property name="text"><string>SmartRoute SE v1.0</string></property></widget></item>
+       <item><spacer name="footerSpacer"><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property></spacer></item>
+       <item><widget class="QLabel" name="footerRightLabel"><property name="text"><string>Islamabad &amp; Rawalpindi Transport Network</string></property></widget></item>
+      </layout>
+     </widget>
+    </item>
+
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar"/>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
