@@ -2,7 +2,7 @@
 
 SmartRoute SE is a desktop route planner for Islamabad and Rawalpindi. Choose two locations to see the shortest open route by distance, its estimated travel time and an alternative route when one exists. The app uses roads saved on your computer. It does not use live traffic.
 
-**First time here?** Build the app, create an administrator account, then check the number of locations and roads. If both are zero, follow the three-location example below before searching.
+**First time here?** Build the app, create an administrator account, then sign out and create a regular user. Try **Centaurus Mall → Blue Area**. The map comes with 20 locations and 40 roads.
 
 ## 1. Install the tools
 
@@ -28,11 +28,11 @@ The SmartRoute SE window should open. On Windows, running from Qt Creator is the
 
 When the app has no administrator, it asks you to create one. Enter your full name, email and a password of at least six characters. Repeat the password and confirm. Use a unique password for this demo.
 
-Sign in with that email and password. On the **Administrator Dashboard**, check **Total Locations**, **Total Roads** and **Open Roads**. If you already have connected locations, skip to section 5.
+Sign in with that email and password. On the **Administrator Dashboard**, check **Total Locations**, **Total Roads** and **Open Roads**. Click **Logout**. For the built-in map, go straight to section 5. Section 4 is optional.
 
-## 4. Try a small network
+## 4. Optional practice network
 
-These are fictional practice locations. Use them in an empty database. Map X and Map Y control where each point appears on the screen.
+These are fictional practice locations. Sign in as administrator to add them as a separate practice network. Leave the existing roads unchanged. Map X and Map Y control where each point appears on the screen.
 
 Open **Manage Locations**. Enter one row at a time and click **Add Location** after each row.
 
@@ -50,17 +50,19 @@ Select **Back to Admin Dashboard → Manage Roads**. Choose the start and end lo
 | Library | Station | 3 | 7 |
 | Campus | Station | 8 | 10 |
 
-Return to the dashboard. Check that you have three open roads, then click **Logout**.
+Return to the dashboard. Check that the open road count increased by three, then click **Logout**.
 
 ## 5. Find your first route
 
 1. On the login screen, select **Create Account**. Use a different email from the administrator's email. Enter your full name and password, confirm it and click **Create Account**.
 2. Sign in with the new user account. Select **Open Map & Route Search**.
-3. Set **From** to **Campus** and **To** to **Station**. Click **Find Route**.
+3. Select **Centaurus Mall** under **From** and **Blue Area** under **To**. For the optional example use **Campus** and **Station** instead. Click **Find Route**.
 4. Read the **Route Results** panel and follow the highlighted lines on the map.
 5. Select **Back to Dashboard → View My Route History** to see your saved search.
 
-### What should you see?
+### Expected results
+
+The built-in direct road from Centaurus Mall to Blue Area is 3 km with an estimated time of 9 minutes. The table below applies only to the optional practice network in section 4.
 
 | Result | Route | Distance | Estimated time |
 |---|---|---:|---:|
@@ -69,7 +71,7 @@ Return to the dashboard. Check that you have three open roads, then click **Logo
 
 The route through Library is 3 km shorter. SmartRoute uses Dijkstra's algorithm to minimize distance, so it chooses that route even though the direct road takes two minutes less. The orange dashed line shows the alternative.
 
-## 6. Test a road closure
+## 6. Test a road closure (requires section 4)
 
 1. Log out and sign in as the administrator.
 2. Open **Manage Roads** and select the **Library → Station** row.
@@ -86,7 +88,7 @@ The app stores accounts, roads, locations and route history in a local SQLite fi
 - Windows: paste `%USERPROFILE%\SmartRoute_SE` into File Explorer and look for `SmartRoute_SE.db`.
 - macOS or Linux: open `~/SmartRoute_SE/SmartRoute_SE.db`.
 
-Close the app before copying the database for backup. Keep the database private. Sharing the source code on GitHub does not share accounts or saved routes. A new installation may import locations and roads from an older `~/SmartRoute/SmartRoute.db` if the new network is empty.
+Close the app before copying the database for backup. Keep the database private. Sharing the source code on GitHub does not share accounts or saved routes. On first launch, SmartRoute copies the bundled starter.sqlite into the local database folder. The starter contains no user accounts or history. Existing databases are kept unchanged during setup. Keep starter.sqlite beside CMakeLists.txt when uploading the project. Never upload your personal SmartRoute_SE.db.
 
 ## Troubleshooting
 
